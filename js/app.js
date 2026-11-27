@@ -29,6 +29,8 @@ const setupBox = document.getElementById("setupBox");
 const deviceList = document.getElementById("deviceList");
 const platformOptions = document.getElementById("platformOptions");
 const windowsRestoreButton = document.getElementById("windowsRestoreButton");
+const otherDeviceButton = document.getElementById("otherDeviceButton");
+const otherDeviceHelp = document.getElementById("otherDeviceHelp");
 let selectedPlatform = "ios";
 
 function routeLabel(route) {
@@ -315,23 +317,32 @@ async function loadDevices() {
   }
 }
 
+function selectDevicePlatform(platform) {
+  selectedPlatform = platform;
+  platformOptions.querySelectorAll("[data-platform]").forEach(item => {
+    const active = item.dataset.platform === platform;
+    item.classList.toggle("active", active);
+    item.setAttribute("aria-pressed", String(active));
+  });
+  otherDeviceButton?.classList.toggle("active", platform === "other");
+  otherDeviceButton?.setAttribute("aria-pressed", String(platform === "other"));
+  otherDeviceButton?.setAttribute("aria-expanded", String(platform === "other"));
+  otherDeviceHelp?.classList.toggle("hidden", platform !== "other");
+  windowsRestoreButton.classList.toggle("hidden", platform !== "windows");
+  if (!deviceName.value.trim()) {
+    deviceName.placeholder = platform === "ios" ? "iPad" :
+      platform === "android" ? "Android" :
+      platform === "windows" ? "Windows 11 PC" : t("device");
+  }
+}
+
 platformOptions.addEventListener("click", event => {
   const button = event.target.closest("[data-platform]");
-  if (!button) return;
-
-  selectedPlatform = button.dataset.platform;
-  platformOptions.querySelectorAll("[data-platform]").forEach(item => {
-    item.classList.toggle("active", item === button);
-  });
-  windowsRestoreButton.classList.toggle("hidden", selectedPlatform !== "windows");
-
-  if (!deviceName.value.trim()) {
-    deviceName.placeholder =
-      selectedPlatform === "ios" ? "iPad" :
-      selectedPlatform === "android" ? "Android" :
-      selectedPlatform === "windows" ? "Windows 11 PC" :
-      t("device");
-  }
+  if (button) selectDevicePlatform(button.dataset.platform);
+});
+otherDeviceButton?.addEventListener("click", () => {
+  selectDevicePlatform("other");
+  deviceName.focus();
 });
 
 windowsRestoreButton.addEventListener("click", async () => {
