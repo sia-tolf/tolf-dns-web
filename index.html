@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>TOLF Smart DNS — encrypted DNS for your devices</title>
-  <link rel="stylesheet" href="css/styles.css?v=account-title-20260928-1">
+  <link rel="stylesheet" href="css/styles.css?v=20261127-device-layout">
   <link rel="stylesheet" href="css/tolf-buttons.css?v=buttons-4">
 <link rel="stylesheet" href="css/return-control.css?v=20261005-header-match"><script defer src="js/return-control.js?v=20261005"></script><meta name="description" content="Set up personal encrypted DNS endpoints and manage devices in your TOLF account. Smart DNS compares regional DNS paths using repeated measurements.">
 <link rel="canonical" href="https://smartdns.tolf.is/">
@@ -43,13 +43,15 @@
       </div>
       <div id="deviceForm" class="device-form hidden">
         <div class="setup-step">
-          <div class="step-label" data-t="deviceType">Device</div>
-          <div class="platform-options" id="platformOptions">
-            <button type="button" class="platform-option active" data-platform="ios">iPhone / iPad</button>
-            <button type="button" class="platform-option" data-platform="android">Android</button>
-            <button type="button" class="platform-option" data-platform="windows">Windows 11</button>
-            <button type="button" class="platform-option" data-platform="other" data-t="otherDevice">Other</button>
+          <div id="deviceTypeLabel" class="step-label" data-t="deviceType">Device</div>
+          <div class="platform-options" id="platformOptions" role="group" aria-labelledby="deviceTypeLabel">
+            <button type="button" class="platform-option active" data-platform="ios" aria-pressed="true">iPhone / iPad</button>
+            <button type="button" class="platform-option" data-platform="android" aria-pressed="false">Android</button>
+            <button type="button" class="platform-option" data-platform="windows" aria-pressed="false">Windows</button>
+
           </div>
+          <button id="otherDeviceButton" class="secondary platform-other" type="button" data-platform="other" data-t="otherDevice" aria-pressed="false" aria-expanded="false" aria-controls="otherDeviceHelp">Other device</button>
+          <p id="otherDeviceHelp" class="platform-help hidden" data-t="otherDeviceHelp"></p>
         </div>
         <div class="setup-step">
           <label for="deviceName" data-t="deviceName">Device name</label>
@@ -124,8 +126,8 @@
   </main>
 
   <script src="js/api.js"></script>
-  <script src="js/i18n.js?v=windows-setup-20260927-1"></script>
+  <script src="js/i18n.js?v=20261127-device-layout"></script>
   <script src="js/windows.js?v=windows-setup-20260927-1"></script>
-  <script src="js/app.js?v=windows-setup-20260927-1"></script>
+  <script src="js/app.js?v=20261127-device-layout"></script>
 </body>
 </html>
