@@ -656,3 +656,48 @@ html[data-tolf-ui="smartdns"] .copy-endpoint span::after{left:17px;top:15px;back
     letter-spacing:-.015em;
   }
 }
+
+
+/* Three platforms share one row; manual setup is a separate full-width action. */
+html[data-tolf-ui="smartdns"] #platformOptions {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+}
+html[data-tolf-ui="smartdns"] #platformOptions .platform-option {
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  padding: 6px 8px;
+  white-space: normal;
+}
+html[data-tolf-ui="smartdns"] #otherDeviceButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  min-height: 48px;
+  margin: 10px 0 0;
+  padding: 8px 14px;
+  font: inherit;
+  font-weight: 500;
+}
+html[data-tolf-ui="smartdns"] #otherDeviceButton.active,
+html[data-tolf-ui="smartdns"] #otherDeviceButton.active:hover {
+  background: var(--tolf-blue);
+  color: #fff;
+  border-color: var(--tolf-blue);
+}
+html[data-tolf-ui="smartdns"] .platform-help {
+  margin: 10px 0 0;
+  color: var(--tolf-muted, #6e6e73);
+  font-size: 14px;
+  line-height: 1.4;
+}
+@media (max-width: 420px) {
+  html[data-tolf-ui="smartdns"] #platformOptions .platform-option {
+    padding: 6px 4px;
+    font-size: 14px;
+  }
+}
